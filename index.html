@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio | Fando Andrafi Naufal Athaa</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="is-loading">
+
+  <!-- PRELOADER -->
+  <div id="preloader" class="preloader-screen">
+    <div class="preloader-inner">
+      <div class="preloader-brand">portofolio fando</div>
+      <div class="preloader-percent">
+        <span id="loaderPercent">0</span><span class="percent-blue">%</span>
+      </div>
+      <div class="preloader-bar">
+        <div class="preloader-bar-fill" id="loaderBarFill"></div>
+      </div>
+      <div class="preloader-label">Memuat assets...</div>
+    </div>
+  </div>
+
+  <!-- LATAR BELAKANG HIDUP -->
+  <canvas id="spaceCanvas"></canvas>
+
+  <!-- FLOATING iOS LIQUID GLASS NAVBAR -->
+  <div class="floating-nav-wrap">
+    <div class="d-flex flex-column align-items-center">
+      <nav class="floating-nav ios-liquid-glass" id="mainNav">
+        <span class="nav-mobile-brand" id="navMobileBrand">fando.dev</span>
+
+        <div class="nav-desktop-links">
+          <a href="#home" class="active">Home</a>
+          <a href="#about">About</a>
+          <a href="#hobbies">Hobi</a>
+          <a href="#portfolio">Portfolio</a>
+          <a href="#contact">Contact</a>
+        </div>
+
+        <div class="nav-divider"></div>
+
+        <button type="button" class="nav-sound-btn" id="sfxToggleBtn" title="Toggle Suara Sentuhan">
+          <i class="bi bi-volume-up-fill" id="sfxIcon"></i>
+        </button>
+        <button type="button" class="nav-mobile-menu-btn" id="mobileMenuBtn" aria-label="Buka Menu" aria-expanded="false">
+          <i class="bi bi-list" id="mobileMenuIcon"></i>
+        </button>
+      </nav>
+
+      <!-- DROPDOWN MENU iOS LIQUID GLASS KHUSUS LAYAR HP -->
+      <div class="mobile-glass-drawer ios-liquid-glass" id="mobileGlassDrawer">
+        <a href="#home" class="mobile-nav-link active">
+          <span>Home</span>
+          <span class="mobile-active-dot"></span>
+        </a>
+        <a href="#about" class="mobile-nav-link">
+          <span>About</span>
+          <span class="mobile-active-dot"></span>
+        </a>
+        <a href="#hobbies" class="mobile-nav-link">
+          <span>Hobi</span>
+          <span class="mobile-active-dot"></span>
+        </a>
+        <a href="#portfolio" class="mobile-nav-link">
+          <span>Portfolio</span>
+          <span class="mobile-active-dot"></span>
+        </a>
+        <a href="#contact" class="mobile-nav-link">
+          <span>Contact</span>
+          <span class="mobile-active-dot"></span>
+        </a>
+        <a href="#contact" class="mobile-drawer-cta">
+          Hubungi Saya <i class="bi bi-send"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= HERO SECTION ================= -->
+  <section id="home" class="hero-section">
+    <div class="container">
+      <div class="row align-items-center gy-5">
+        <div class="col-lg-7 order-2 order-lg-1">
+          <h1 class="hero-title reveal-words">
+            <span class="hero-title-accent">Welcome to</span><br />
+            My Portfolio
+          </h1>
+          <div class="hero-typing">
+            <span id="typingText"></span><span class="cursor-blink"></span>
+          </div>
+          <p class="hero-desc">
+            Halo! Saya <strong class="text-white">Fando Andrafi Naufal Athaa</strong>. Saya tertarik pada dunia jaringan komputer, pengembangan aplikasi web, serta eksplorasi teknologi digital—mulai dari konfigurasi MikroTik RouterOS hingga membangun sistem kasir berbasis web yang praktis dan responsif.
+          </p>
+
+          <div class="d-flex flex-wrap gap-3 mt-4">
+            <a href="#portfolio" class="btn-primary-glow">
+              Lihat Projek <i class="bi bi-arrow-right"></i>
+            </a>
+            <a href="#contact" class="btn-dark-outline">
+              Hubungi Saya <i class="bi bi-send"></i>
+            </a>
+          </div>
+
+          <div class="find-me-row">
+            <span class="find-me-label">FIND ME</span>
+            <a href="https://github.com" target="_blank" rel="noopener" class="social-pill-icon ios-liquid-glass" title="GitHub">
+              <i class="bi bi-github"></i>
+            </a>
+            <a href="https://www.instagram.com/fndwandrvv?cnvx=MTdlbWNuNTZoc3FuNw==" target="_blank" rel="noopener" class="social-pill-icon ios-liquid-glass" title="Instagram @fndwandrvv">
+              <i class="bi bi-instagram"></i>
+            </a>
+            <a href="https://www.tiktok.com/@4nwfalll?_r=1&_t=ZS-9C3DH0eRxiA" target="_blank" rel="noopener" class="social-pill-icon ios-liquid-glass" title="TikTok @4nwfalll">
+              <i class="bi bi-tiktok"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE iOS LIQUID GLASS BENTO HUB (PENGGANTI LANYARD) -->
+        <div class="col-lg-5 order-1 order-lg-2">
+          <div class="hero-bento-hub" id="heroInteractiveHub">
+            <!-- BENTO TOP BAR: PROFILE + MODE SWITCHER -->
+            <div class="bento-top-bar ios-liquid-glass">
+              <div class="bento-mini-profile">
+                <div class="bento-avatar-ring">
+                  <img src="pp.jpeg" alt="Fando Andrafi" class="js-single-pp" />
+                  <span class="bento-online-dot"></span>
+                </div>
+                <div>
+                  <div class="bento-profile-name">Fando Andrafi</div>
+                  <div class="bento-profile-sub">NET &amp; WEB DEV</div>
+                </div>
+              </div>
+
+              <div class="hub-mode-pills" role="tablist" aria-label="Pilih Widget Interaktif">
+                <button type="button" class="hub-mode-btn active" data-hub-mode="router" title="MikroTik Terminal">
+                  <i class="bi bi-router-fill"></i><span>RouterOS</span>
+                </button>
+                <button type="button" class="hub-mode-btn" data-hub-mode="fut" title="Kartu Pemain Bola 3D">
+                  <i class="bi bi-trophy-fill"></i><span>FUT Card</span>
+                </button>
+                <button type="button" class="hub-mode-btn" data-hub-mode="rpm" title="Speedometer Otomotif">
+                  <i class="bi bi-speedometer2"></i><span>RPM</span>
+                </button>
+                <button type="button" class="hub-mode-btn" data-hub-mode="vinyl" title="Piringan Vinyl Kaca">
+                  <i class="bi bi-disc-fill"></i><span>Vinyl</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- MAIN INTERACTIVE GLASS VIEWPORT -->
+            <div class="bento-main-stage ios-liquid-glass" id="bentoTiltStage">
+              <div class="bento-glare" id="bentoGlare"></div>
+
+              <!-- MODE 1: MINI TERMINAL / ROUTER STATUS (MIKROTIK WINBOX) -->
+              <div class="hub-panel active" id="hub-panel-router">
+                <div class="router-winbox-bar">
+                  <div class="d-flex align-items-center gap-2">
+                    <span class="win-dot red"></span>
+                    <span class="win-dot yellow"></span>
+                    <span class="win-dot green"></span>
+                    <span class="router-title-mono">admin@MikroTik-Fando</span>
+                  </div>
+                  <span class="ether-up-badge">
+                    <span class="live-dot"></span> ether1-WAN: UP
+                  </span>
+                </div>
+
+                <div class="router-metrics-row">
+                  <div class="router-metric-chip">
+                    <span>IP LOCAL</span>
+                    <strong>192.168.88.1/24</strong>
+                  </div>
+                  <div class="router-metric-chip">
+                    <span>PING</span>
+                    <strong id="routerPingVal">4 ms</strong>
+                  </div>
+                  <div class="router-metric-chip">
+                    <span>CPU</span>
+                    <strong id="routerCpuVal">12%</strong>
+                  </div>
+                </div>
+
+                <div class="router-terminal-screen" id="routerTerminalOutput">
+                  <div class="term-line"><span class="term-prompt">[admin@MikroTik] &gt;</span> /system identity print</div>
+                  <div class="term-out">name: "Fando-Andrafi-CoreRouter"</div>
+                  <div class="term-line"><span class="term-prompt">[admin@MikroTik] &gt;</span> /interface ethernet monitor ether1</div>
+                  <div class="term-out text-info">status: link-ok | rate: 1Gbps | full-duplex: yes</div>
+                  <div class="term-line"><span class="term-prompt">[admin@MikroTik] &gt;</span> <span id="routerTypingCmd">whoami</span><span class="cursor-blink"></span></div>
+                </div>
+
+                <div class="router-cmd-bar">
+                  <span class="router-cmd-hint">Klik perintah:</span>
+                  <button type="button" class="router-cmd-btn active" data-cmd="whoami">whoami</button>
+                  <button type="button" class="router-cmd-btn" data-cmd="network">network</button>
+                  <button type="button" class="router-cmd-btn" data-cmd="projects">projects</button>
+                  <button type="button" class="router-cmd-btn" data-cmd="hobbies">hobbies</button>
+                </div>
+              </div>
+
+              <!-- MODE 2: KARTU PEMAIN BOLA 3D (FUT CARD) -->
+              <div class="hub-panel" id="hub-panel-fut">
+                <div class="fut-card-shell">
+                  <div class="fut-holo-foil"></div>
+                  <div class="fut-top-row">
+                    <div class="fut-rating-col">
+                      <div class="fut-ovr">94</div>
+                      <div class="fut-pos">CM / DEV</div>
+                      <div class="fut-nation-pill"><i class="bi bi-lightning-charge-fill"></i> IDN</div>
+                    </div>
+                    <div class="fut-avatar-frame">
+                      <img src="pp.jpeg" alt="Fando Andrafi FUT Card" class="js-single-pp" />
+                    </div>
+                  </div>
+
+                  <div class="fut-player-name">FANDO ANDRAFI</div>
+
+                  <div class="fut-stats-grid">
+                    <div><strong>92</strong><span>NET</span></div>
+                    <div><strong>95</strong><span>BOLA</span></div>
+                    <div><strong>90</strong><span>WEB</span></div>
+                    <div><strong>91</strong><span>GAME</span></div>
+                    <div><strong>93</strong><span>AUTO</span></div>
+                    <div><strong>96</strong><span>TEAM</span></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- MODE 3: DASHBOARD SPEEDOMETER OTOMOTIF -->
+              <div class="hub-panel" id="hub-panel-rpm">
+                <div class="rpm-dash-wrap">
+                  <div class="rpm-top-meta">
+                    <span class="rpm-badge-tag"><i class="bi bi-fuel-pump-fill"></i> SPORT MODE</span>
+                    <span class="rpm-gear-box">GEAR <strong id="gearIndicator">N</strong></span>
+                  </div>
+
+                  <div class="rpm-gauge-box">
+                    <svg viewBox="0 0 240 145" class="rpm-svg">
+                      <defs>
+                        <linearGradient id="rpmArcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                          <stop offset="0%" stop-color="#38bdf8" />
+                          <stop offset="65%" stop-color="#3b82f6" />
+                          <stop offset="100%" stop-color="#f43f5e" />
+                        </linearGradient>
+                      </defs>
+                      <path d="M 28 122 A 92 92 0 1 1 212 122" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="14" stroke-linecap="round" />
+                      <path id="rpmArcProgress" d="M 28 122 A 92 92 0 1 1 212 122" fill="none" stroke="url(#rpmArcGrad)" stroke-width="14" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="245" />
+                      <line id="rpmNeedle" x1="120" y1="122" x2="54" y2="96" stroke="#f8fafc" stroke-width="3.5" stroke-linecap="round" />
+                      <circle cx="120" cy="122" r="8" fill="#3b82f6" stroke="#ffffff" stroke-width="2" />
+                    </svg>
+
+                    <div class="rpm-center-readout">
+                      <div class="rpm-speed-num" id="speedDigitalVal">18</div>
+                      <div class="rpm-speed-unit">KM/H • <span id="rpmDigitalVal">1,250</span> RPM</div>
+                    </div>
+                  </div>
+
+                  <button type="button" class="rpm-boost-btn" id="rpmBoostBtn">
+                    <i class="bi bi-fire"></i> Tahan / Klik Gas (Rev RPM)
+                  </button>
+                </div>
+              </div>
+
+              <!-- MODE 4: PIRINGAN VINYL / CD KACA INTERAKTIF -->
+              <div class="hub-panel" id="hub-panel-vinyl">
+                <div class="vinyl-stage-wrap">
+                  <div class="glass-vinyl-disc is-spinning" id="glassVinylDisc" title="Klik piringan untuk atur putaran">
+                    <div class="vinyl-grooves"></div>
+                    <div class="vinyl-iridescent"></div>
+                    <div class="vinyl-center-art">
+                      <img src="pp.jpeg" alt="Fando Vinyl Label" class="js-single-pp" />
+                      <span class="vinyl-spindle"></span>
+                    </div>
+                  </div>
+
+                  <div class="vinyl-controls-row">
+                    <button type="button" class="vinyl-ctrl-btn" id="vinylSpinToggleBtn">
+                      <i class="bi bi-lightning-fill"></i> <span id="vinylModeLabel">Speed: Normal</span>
+                    </button>
+                    <a href="#music" class="vinyl-ctrl-btn vinyl-spotify-jump">
+                      <i class="bi bi-spotify text-success"></i> Player
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- FLOATING iOS BENTO BOTTOM WIDGETS -->
+            <div class="bento-bottom-grid">
+              <button type="button" class="bento-mini-card ios-liquid-glass" data-hub-jump="fut">
+                <span class="bento-mini-icon blue"><i class="bi bi-trophy-fill"></i></span>
+                <div class="text-start">
+                  <div class="bento-mini-title">Sepak Bola</div>
+                  <div class="bento-mini-desc">Lihat FUT Card 3D</div>
+                </div>
+              </button>
+
+              <button type="button" class="bento-mini-card ios-liquid-glass" data-hub-jump="rpm">
+                <span class="bento-mini-icon cyan"><i class="bi bi-speedometer2"></i></span>
+                <div class="text-start">
+                  <div class="bento-mini-title">Otomotif &amp; Gaming</div>
+                  <div class="bento-mini-desc">Tes Speedometer</div>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT SECTION (TANPA SPIDERMAN, HANYA 1 FOTO pp.jpeg) ================= -->
+  <section id="about" class="section-block">
+    <div class="container">
+      <div class="row align-items-center gy-5">
+        <div class="col-lg-4 text-center text-lg-start about-reveal-item">
+          <h2 class="about-headline reveal-words">
+            Hi, I'm Fando Andrafi Naufal Athaa
+          </h2>
+          <a href="#contact" class="btn-primary-glow mt-4">
+            <i class="bi bi-person-lines-fill"></i> Hubungi Saya
+          </a>
+        </div>
+
+        <div class="col-lg-4 about-reveal-item">
+          <div class="single-portrait-stage" id="portraitStage">
+            <div class="portrait-glass-frame ios-liquid-glass motion-card" id="portraitFrame">
+              <img
+                src="pp.jpeg"
+                alt="Fando Andrafi Naufal Athaa"
+                class="about-single-photo js-single-pp"
+              />
+              <div class="portrait-caption-badge">
+                <span class="live-dot"></span>
+                <span>Fando Andrafi Naufal Athaa</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4 about-reveal-item">
+          <p class="hero-desc mb-3">
+            Saya adalah <strong class="text-white">Fando Andrafi Naufal Athaa</strong>, pribadi yang antusias dalam bidang jaringan komputer dan pengembangan web. Saya senang mempelajari cara kerja sistem dari sisi infrastruktur hingga antarmuka pengguna.
+          </p>
+          <p class="hero-desc mb-4">
+            Mulai dari membangun <strong class="text-white">Projek Aplikasi Kasir</strong>, melakukan <strong class="text-white">Konfigurasi MikroTik</strong>, hingga aktif mengikuti berbagai kegiatan olahraga dan turnamen sepak bola, saya selalu bersemangat untuk terus berkembang.
+          </p>
+          <a href="#portfolio" class="btn-dark-outline">
+            <i class="bi bi-code-slash"></i> Lihat Projek <i class="bi bi-arrow-up-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HOBI SECTION (BOLA, GAMING, OTOMOTIF) ================= -->
+  <section id="hobbies" class="section-block pt-2">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="fw-bold display-5 reveal-words">Hobi &amp; Minat</h2>
+        <p class="text-secondary mt-2 mb-0">Aktivitas favorit di luar ngoding dan konfigurasi jaringan</p>
+      </div>
+
+      <div class="row g-4">
+        <!-- Hobi 1: Sepak Bola -->
+        <div class="col-md-4">
+          <div class="hobby-glass-card ios-liquid-glass motion-card h-100">
+            <div class="hobby-icon-wrap hobby-football">
+              <i class="bi bi-trophy-fill"></i>
+            </div>
+            <div class="hobby-tag">SPORTS &amp; TEAMWORK</div>
+            <h4 class="hobby-title">Sepak Bola</h4>
+            <p class="hobby-desc mb-0">
+              Aktif bermain sepak bola dan mengikuti turnamen kompetitif. Melatih kerja sama tim, sportivitas, stamina, dan strategi di lapangan hijau.
+            </p>
+          </div>
+        </div>
+
+        <!-- Hobi 2: Gaming -->
+        <div class="col-md-4">
+          <div class="hobby-glass-card ios-liquid-glass motion-card h-100">
+            <div class="hobby-icon-wrap hobby-gaming">
+              <i class="bi bi-controller"></i>
+            </div>
+            <div class="hobby-tag">STRATEGY &amp; REFLEX</div>
+            <h4 class="hobby-title">Gaming</h4>
+            <p class="hobby-desc mb-0">
+              Menikmati game kompetitif maupun kasual sebagai sarana hiburan sekaligus mengasah fokus, pengambilan keputusan cepat, dan koordinasi tim.
+            </p>
+          </div>
+        </div>
+
+        <!-- Hobi 3: Otomotif -->
+        <div class="col-md-4">
+          <div class="hobby-glass-card ios-liquid-glass motion-card h-100">
+            <div class="hobby-icon-wrap hobby-automotive">
+              <i class="bi bi-speedometer2"></i>
+            </div>
+            <div class="hobby-tag">MECHANICS &amp; RIDE</div>
+            <h4 class="hobby-title">Otomotif</h4>
+            <p class="hobby-desc mb-0">
+              Tertarik pada dunia otomotif, mulai dari perawatan mesin, estetika modifikasi kendaraan, hingga eksplorasi performa dan teknologi berkendara.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PORTFOLIO SECTION ================= -->
+  <section id="portfolio" class="section-block">
+    <div class="container">
+      <div id="portfolioMainView">
+        <div class="text-center mb-4">
+          <h2 class="fw-bold display-4 reveal-words">Portfolio</h2>
+        </div>
+
+        <div class="portfolio-tabs-wrap mb-5">
+          <div class="portfolio-tabs ios-liquid-glass" id="portfolioTabs">
+            <button type="button" class="portfolio-tab-btn active" data-tab="projects">
+              <i class="bi bi-code"></i> Projects
+            </button>
+            <button type="button" class="portfolio-tab-btn" data-tab="certificates">
+              <i class="bi bi-award"></i> Certificates
+            </button>
+            <button type="button" class="portfolio-tab-btn" data-tab="techstack">
+              <i class="bi bi-cpu"></i> Tech Stack
+            </button>
+          </div>
+        </div>
+
+        <!-- TAB 1: PROJECTS (KASIR & MIKROTIK) -->
+        <div class="tab-panel active" id="tab-projects">
+          <div class="row g-4 justify-content-center">
+            <!-- Project 1: Kasir (kasir.jpeg) -->
+            <div class="col-md-6">
+              <div class="alfari-project-card ios-liquid-glass motion-card d-flex flex-column justify-content-between">
+                <div>
+                  <div class="project-thumb-box" data-ss-files="kasir.jpeg,kasir.jpg,kasir.png">
+                    <div class="project-placeholder-banner">
+                      <span class="project-mini-badge">WEB APPLICATION</span>
+                      <div class="project-mini-title">Projek Aplikasi Kasir</div>
+                      <small class="text-secondary">File: kasir.jpeg</small>
+                    </div>
+                  </div>
+                  <h5 class="fw-bold fs-4 mb-2">Aplikasi Kasir</h5>
+                  <p class="text-secondary small mb-4">
+                    Sistem kasir digital untuk mencatat daftar item pesanan, menghitung total transaksi dan kembalian secara otomatis, serta menampilkan ringkasan penjualan dengan tampilan bersih dan cepat digunakan.
+                  </p>
+                </div>
+                <div>
+                  <button
+                    type="button"
+                    class="project-detail-btn"
+                    data-title="Aplikasi Kasir"
+                    data-breadcrumb="Projects  >  Aplikasi Kasir"
+                    data-ss-files="kasir.jpeg,kasir.jpg,kasir.png"
+                    data-stack="HTML5,CSS3,JavaScript,Web Kasir"
+                    data-desc="Aplikasi Kasir berbasis web yang dirancang untuk mempermudah pencatatan transaksi penjualan, pemilihan produk, kalkulasi total pembayaran secara otomatis, serta ringkasan struk transaksi yang rapi dan responsif.">
+                    Details <i class="bi bi-arrow-right"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Project 2: MikroTik (mikrotik.jpeg) -->
+            <div class="col-md-6">
+              <div class="alfari-project-card ios-liquid-glass motion-card d-flex flex-column justify-content-between">
+                <div>
+                  <div class="project-thumb-box" data-ss-files="mikrotik.jpeg,mikrotik.jpg,mikrotik.png">
+                    <div class="project-placeholder-banner">
+                      <span class="project-mini-badge">NETWORKING</span>
+                      <div class="project-mini-title">Projek Jaringan MikroTik</div>
+                      <small class="text-secondary">File: mikrotik.jpeg</small>
+                    </div>
+                  </div>
+                  <h5 class="fw-bold fs-4 mb-2">Konfigurasi Jaringan MikroTik</h5>
+                  <p class="text-secondary small mb-4">
+                    Implementasi dan konfigurasi router MikroTik RouterOS melalui Winbox, meliputi pengaturan IP Address, DHCP Server, NAT Firewall, manajemen bandwidth, serta layanan Hotspot.
+                  </p>
+                </div>
+                <div>
+                  <button
+                    type="button"
+                    class="project-detail-btn"
+                    data-title="Konfigurasi Jaringan MikroTik"
+                    data-breadcrumb="Projects  >  Konfigurasi Jaringan MikroTik"
+                    data-ss-files="mikrotik.jpeg,mikrotik.jpg,mikrotik.png"
+                    data-stack="MikroTik RouterOS,Winbox,DHCP & NAT,Bandwidth Management"
+                    data-desc="Konfigurasi lengkap perangkat jaringan MikroTik RouterOS menggunakan Winbox mencakup routing dasar, DHCP Server, firewall masquerade, pembagian limit bandwidth pengguna, serta pengelolaan layanan Hotspot jaringan lokal.">
+                    Details <i class="bi bi-arrow-right"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: CERTIFICATES (sertif.jpeg, bola1.jpeg, bola2.jpeg, bola3.jpeg) -->
+        <div class="tab-panel" id="tab-certificates">
+          <div class="row g-4">
+            <!-- Sertifikat 1: sertif.jpeg -->
+            <div class="col-md-6">
+              <div class="cert-preview-card ios-liquid-glass motion-card h-100" data-cert-files="sertif.jpeg,sertif.jpg,sertif.png" data-cert-title="Sertifikat — Fando Andrafi Naufal Athaa">
+                <div class="cert-img-wrap">
+                  <img src="sertif.jpeg" alt="Sertifikat Fando Andrafi Naufal Athaa" class="js-cert-img" data-cert-files="sertif.jpeg,sertif.jpg,sertif.png" />
+                </div>
+                <div class="mt-3 d-flex justify-content-between align-items-center">
+                  <div>
+                    <span class="cert-category-pill">SERTIFIKAT</span>
+                    <h6 class="fw-bold mb-1 mt-1">Sertifikat Pencapaian &amp; Kompetensi</h6>
+                    <p class="text-secondary small mb-0">Fando Andrafi Naufal Athaa • Klik untuk memperbesar</p>
+                  </div>
+                  <i class="bi bi-arrows-fullscreen text-primary fs-5"></i>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sertifikat 2: bola1.jpeg -->
+            <div class="col-md-6">
+              <div class="cert-preview-card ios-liquid-glass motion-card h-100" data-cert-files="bola1.jpeg,bola1.jpg,bola1.png" data-cert-title="Sertifikat Lomba Sepak Bola #1">
+                <div class="cert-img-wrap">
+                  <img src="bola1.jpeg" alt="Sertifikat Lomba Sepak Bola 1" class="js-cert-img" data-cert-files="bola1.jpeg,bola1.jpg,bola1.png" />
+                </div>
+                <div class="mt-3 d-flex justify-content-between align-items-center">
+                  <div>
+                    <span class="cert-category-pill">SEPAK BOLA</span>
+                    <h6 class="fw-bold mb-1 mt-1">Sertifikat Lomba Sepak Bola #1</h6>
+                    <p class="text-secondary small mb-0">Prestasi Turnamen Sepak Bola • Klik untuk memperbesar</p>
+                  </div>
+                  <i class="bi bi-arrows-fullscreen text-primary fs-5"></i>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sertifikat 3: bola2.jpeg -->
+            <div class="col-md-6">
+              <div class="cert-preview-card ios-liquid-glass motion-card h-100" data-cert-files="bola2.jpeg,bola2.jpg,bola2.png" data-cert-title="Sertifikat Lomba Sepak Bola #2">
+                <div class="cert-img-wrap">
+                  <img src="bola2.jpeg" alt="Sertifikat Lomba Sepak Bola 2" class="js-cert-img" data-cert-files="bola2.jpeg,bola2.jpg,bola2.png" />
+                </div>
+                <div class="mt-3 d-flex justify-content-between align-items-center">
+                  <div>
+                    <span class="cert-category-pill">SEPAK BOLA</span>
+                    <h6 class="fw-bold mb-1 mt-1">Sertifikat Lomba Sepak Bola #2</h6>
+                    <p class="text-secondary small mb-0">Prestasi Kompetisi Sepak Bola • Klik untuk memperbesar</p>
+                  </div>
+                  <i class="bi bi-arrows-fullscreen text-primary fs-5"></i>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sertifikat 4: bola3.jpeg -->
+            <div class="col-md-6">
+              <div class="cert-preview-card ios-liquid-glass motion-card h-100" data-cert-files="bola3.jpeg,bola3.jpg,bola3.png" data-cert-title="Sertifikat Kursus Komputer Kids">
+                <div class="cert-img-wrap">
+                  <img src="bola3.jpeg" alt="Sertifikat Kursus Komputer Kids" class="js-cert-img" data-cert-files="bola3.jpeg,bola3.jpg,bola3.png" />
+                </div>
+                <div class="mt-3 d-flex justify-content-between align-items-center">
+                  <div>
+                    <span class="cert-category-pill">KOMPUTER</span>
+                    <h6 class="fw-bold mb-1 mt-1">Sertifikat Kursus Komputer Kids</h6>
+                    <p class="text-secondary small mb-0">Pelatihan Dasar Komputer • Klik untuk memperbesar</p>
+                  </div>
+                  <i class="bi bi-arrows-fullscreen text-primary fs-5"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: TECH STACK -->
+        <div class="tab-panel" id="tab-techstack">
+          <div class="tech-grid-6">
+            <div class="tech-tile-card ios-liquid-glass motion-card">
+              <i class="bi bi-filetype-html tech-tile-icon" style="color:#f97316;"></i>
+              <span class="tech-tile-label">HTML5</span>
+            </div>
+            <div class="tech-tile-card ios-liquid-glass motion-card">
+              <i class="bi bi-filetype-css tech-tile-icon" style="color:#3b82f6;"></i>
+              <span class="tech-tile-label">CSS3</span>
+            </div>
+            <div class="tech-tile-card ios-liquid-glass motion-card">
+              <span class="tech-tile-badge-js">JS</span>
+              <span class="tech-tile-label">JavaScript</span>
+            </div>
+            <div class="tech-tile-card ios-liquid-glass motion-card">
+              <i class="bi bi-bootstrap-fill tech-tile-icon" style="color:#a855f7;"></i>
+              <span class="tech-tile-label">Bootstrap</span>
+            </div>
+            <div class="tech-tile-card ios-liquid-glass motion-card">
+              <i class="bi bi-router-fill tech-tile-icon" style="color:#38bdf8;"></i>
+              <span class="tech-tile-label">MikroTik</span>
+            </div>
+            <div class="tech-tile-card ios-liquid-glass motion-card">
+              <i class="bi bi-terminal-fill tech-tile-icon" style="color:#94a3b8;"></i>
+              <span class="tech-tile-label">Winbox</span>
+            </div>
+
+            <div class="tech-tile-card ios-liquid-glass motion-card">
+              <i class="bi bi-diagram-3-fill tech-tile-icon" style="color:#22c55e;"></i>
+              <span class="tech-tile-label">Networking</span>
+            </div>
+            <div class="tech-tile-card ios-liquid-glass motion-card">
+              <i class="bi bi-database-fill tech-tile-icon" style="color:#f59e0b;"></i>
+              <span class="tech-tile-label">MySQL</span>
+            </div>
+            <div class="tech-tile-card ios-liquid-glass motion-card">
+              <i class="bi bi-git tech-tile-icon" style="color:#ef4444;"></i>
+              <span class="tech-tile-label">Git</span>
+            </div>
+            <div class="tech-tile-card ios-liquid-glass motion-card">
+              <i class="bi bi-github tech-tile-icon" style="color:#f8fafc;"></i>
+              <span class="tech-tile-label">GitHub</span>
+            </div>
+            <div class="tech-tile-card ios-liquid-glass motion-card">
+              <i class="bi bi-code-square tech-tile-icon" style="color:#60a5fa;"></i>
+              <span class="tech-tile-label">VS Code</span>
+            </div>
+            <div class="tech-tile-card ios-liquid-glass motion-card">
+              <i class="bi bi-pc-display tech-tile-icon" style="color:#818cf8;"></i>
+              <span class="tech-tile-label">Computer Ops</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HALAMAN DETAIL PROJEK -->
+      <div id="projectDetailPage" class="project-detail-page d-none">
+        <div class="project-detail-topbar">
+          <button type="button" class="project-back-btn ios-liquid-glass" id="projectBackBtn">
+            <i class="bi bi-arrow-left"></i> Back
+          </button>
+          <div class="project-breadcrumb" id="detailBreadcrumb">Projects &gt; Aplikasi Kasir</div>
+        </div>
+
+        <div class="row align-items-center gy-4 mt-2">
+          <div class="col-lg-6">
+            <h2 class="project-detail-heading" id="detailPageTitle">Aplikasi Kasir</h2>
+            <p class="project-detail-copy" id="detailPageDesc"></p>
+
+            <div class="project-tech-section mt-4">
+              <div class="project-tech-label">Technologies Used</div>
+              <div class="project-tech-badges mt-3" id="detailPageBadges"></div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="project-showcase-frame ios-liquid-glass" id="detailShowcaseFrame"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MUSIC SECTION ================= -->
+  <section id="music" class="section-block pt-2">
+    <div class="container">
+      <div class="music-glass-panel ios-liquid-glass motion-card">
+        <div class="row align-items-center gy-4">
+          <div class="col-lg-5">
+            <div class="music-live-pill mb-2">
+              <span class="live-dot"></span>
+              <span id="musicStatusLabel">Spotify Full Player siap</span>
+            </div>
+            <h2 class="music-headline reveal-words">
+              A little music. A lot of ideas.
+            </h2>
+            <p class="hero-desc mt-3 mb-3">
+              Pilih lagu favorit untuk menemani eksplorasi projek dan portofolio.
+            </p>
+
+            <div class="playlist-selector mb-4" id="playlistSelector">
+              <button type="button" class="playlist-btn active" data-type="album" data-id="2bw00gRKNKbTFOqCkohbSh" data-label="Album Pilihan #1" data-url="https://open.spotify.com/album/2bw00gRKNKbTFOqCkohbSh?si=JjX7lcClQHaYu9GVZIedug">
+                <i class="bi bi-vinyl-fill"></i> 1. Album 1
+              </button>
+              <button type="button" class="playlist-btn" data-type="album" data-id="4SFIUegLK4DGkE6LIn5C2a" data-label="Album Pilihan #2" data-url="https://open.spotify.com/album/4SFIUegLK4DGkE6LIn5C2a?si=vHJ2JZ6SS1iEQvOcsuGzlg">
+                <i class="bi bi-vinyl-fill"></i> 2. Album 2
+              </button>
+              <button type="button" class="playlist-btn" data-type="track" data-id="2MIpkAQVJqQIDf9k4YWoHR" data-label="Track Pilihan" data-url="https://open.spotify.com/track/2MIpkAQVJqQIDf9k4YWoHR?si=3f8fb8346ccb44b1">
+                <i class="bi bi-disc-fill"></i> 3. Track
+              </button>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2">
+              <button type="button" class="btn-primary-glow" id="retriggerMusicBtn">
+                <i class="bi bi-play-fill"></i> Muat Ulang Player
+              </button>
+              <a id="spotifyExternalLink" href="https://open.spotify.com/album/2bw00gRKNKbTFOqCkohbSh?si=JjX7lcClQHaYu9GVZIedug" target="_blank" rel="noopener" class="btn-dark-outline">
+                <i class="bi bi-spotify text-success"></i> Buka di Spotify <i class="bi bi-arrow-up-right"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="spotify-embed-box" id="spotifyEmbedHost"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HUBUNGI SAYA & KOMENTAR (iOS LIQUID GLASS) ================= -->
+  <section id="contact" class="section-block pt-3 pb-5">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="fw-bold display-5 reveal-words">Hubungi saya</h2>
+      </div>
+
+      <div class="row g-4 align-items-stretch">
+        <!-- KOLOM KIRI: FORM HUBUNGI + FIND ME -->
+        <div class="col-lg-5">
+          <div class="liquid-glass-card ios-liquid-glass motion-card h-100 d-flex flex-column justify-content-between">
+            <div>
+              <h3 class="contact-card-title mb-1">Hubungi</h3>
+              <p class="contact-card-sub mb-4">Ada yang mau didiskusikan soal projek, jaringan, atau main bola bareng? Kirim pesan aja ya...</p>
+
+              <form id="contactForm" class="d-flex flex-column gap-3">
+                <div>
+                  <label for="contactName" class="glass-input-label">Nama</label>
+                  <div class="glass-input-wrap">
+                    <i class="bi bi-person"></i>
+                    <input type="text" id="contactName" class="glass-input" placeholder="Nama Anda" required />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="contactEmail" class="glass-input-label">Email</label>
+                  <div class="glass-input-wrap">
+                    <i class="bi bi-envelope"></i>
+                    <input type="email" id="contactEmail" class="glass-input" placeholder="Email Anda" required />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="contactMessage" class="glass-input-label">Pesan</label>
+                  <div class="glass-input-wrap align-items-start">
+                    <i class="bi bi-chat-left-text mt-1"></i>
+                    <textarea id="contactMessage" rows="3" class="glass-input" placeholder="Pesan Anda" required></textarea>
+                  </div>
+                </div>
+
+                <button type="submit" class="btn-primary-glow w-100 justify-content-center mt-1">
+                  <i class="bi bi-send"></i> Kirim Pesan
+                </button>
+                <div id="contactFeedback" class="glass-feedback d-none"></div>
+              </form>
+            </div>
+
+            <div class="mt-4 pt-3 border-top border-white border-opacity-10">
+              <div class="find-me-heading mb-3">FIND ME</div>
+              <div class="d-flex flex-column gap-2">
+                <a href="https://www.instagram.com/fndwandrvv?cnvx=MTdlbWNuNTZoc3FuNw==" target="_blank" rel="noopener" class="social-row-glass">
+                  <span class="social-row-icon ig-grad"><i class="bi bi-instagram"></i></span>
+                  <span class="d-flex flex-column">
+                    <strong>Instagram</strong>
+                    <small>@fndwandrvv</small>
+                  </span>
+                  <i class="bi bi-chevron-right ms-auto text-secondary"></i>
+                </a>
+
+                <a href="https://www.tiktok.com/@4nwfalll?_r=1&_t=ZS-9C3DH0eRxiA" target="_blank" rel="noopener" class="social-row-glass">
+                  <span class="social-row-icon tt-dark"><i class="bi bi-tiktok"></i></span>
+                  <span class="d-flex flex-column">
+                    <strong>TikTok</strong>
+                    <small>@4nwfalll</small>
+                  </span>
+                  <i class="bi bi-chevron-right ms-auto text-secondary"></i>
+                </a>
+
+                <a href="https://github.com/fandoandraffii-bot" target="_blank" rel="noopener" class="social-row-glass">
+                  <span class="social-row-icon gh-dark"><i class="bi bi-github"></i></span>
+                  <span class="d-flex flex-column">
+                    <strong>GitHub</strong>
+                    <small>@fandoandraffii-bot</small>
+                  </span>
+                  <i class="bi bi-chevron-right ms-auto text-secondary"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- KOLOM KANAN: KOMENTAR PENGUNJUNG -->
+        <div class="col-lg-7">
+          <div class="liquid-glass-card ios-liquid-glass motion-card h-100 d-flex flex-column">
+            <div class="d-flex align-items-center gap-2 mb-3">
+              <i class="bi bi-chat-square-text text-primary fs-5"></i>
+              <h3 class="contact-card-title mb-0">Komentar (<span id="commentCount">4</span>)</h3>
+            </div>
+
+            <form id="commentForm" class="d-flex flex-column gap-3 mb-4">
+              <div>
+                <label for="commentAuthor" class="glass-input-label">Nama</label>
+                <input type="text" id="commentAuthor" class="glass-input glass-input-plain" placeholder="Masukkan nama kamu" required />
+              </div>
+
+              <div>
+                <label for="commentText" class="glass-input-label">Komentar</label>
+                <textarea id="commentText" rows="3" class="glass-input glass-input-plain" placeholder="Tulis komentar kamu di sini..." required></textarea>
+              </div>
+
+              <div>
+                <label class="glass-input-label">Foto Profil (opsional)</label>
+                <div class="d-flex align-items-center gap-3 flex-wrap">
+                  <label for="commentAvatarFile" class="glass-file-btn mb-0">
+                    <i class="bi bi-upload"></i> <span id="commentFileLabel">Pilih Foto Profil</span>
+                  </label>
+                  <input type="file" id="commentAvatarFile" accept="image/*" class="d-none" />
+                  <img id="commentAvatarPreview" src="" alt="Preview Avatar" class="comment-avatar-preview d-none" />
+                </div>
+                <small class="text-secondary d-block mt-1" style="font-size: 0.72rem;">
+                  Ukuran file maksimal 5 MB • Opsional
+                </small>
+              </div>
+
+              <button type="submit" class="btn-primary-glow w-100 justify-content-center">
+                <i class="bi bi-send-fill"></i> Kirim Komentar
+              </button>
+              <div id="commentFeedback" class="glass-feedback d-none"></div>
+            </form>
+
+            <div class="comments-list-scroll d-flex flex-column gap-2" id="commentsList"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="liquid-glass-card ios-liquid-glass mt-4 py-3 px-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center small text-secondary gap-2">
+          <span>© 2026 Fando Andrafi Naufal Athaa. All rights reserved.</span>
+          <span>Portfolio • Network &amp; Web Developer</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIGHTBOX SERTIFIKAT -->
+  <div class="cert-lightbox" id="certLightbox" aria-hidden="true">
+    <button type="button" class="cert-lightbox-close" id="certLightboxClose" aria-label="Tutup">
+      <i class="bi bi-x-lg"></i>
+    </button>
+    <div class="cert-lightbox-inner">
+      <img id="certLightboxImg" src="sertif.jpeg" alt="Sertifikat" />
+      <div id="certLightboxCaption" class="text-white fw-semibold mt-3"></div>
+    </div>
+  </div>
+
+  <!-- Libraries: Bootstrap, Lenis Smooth Scroll, GSAP + ScrollTrigger, Motion -->
+  <script>
+    // Pengaman awal agar layar loading 0% -> 100% selalu jalan lancar
+    (function () {
+      var p = 0;
+      var pctEl = document.getElementById("loaderPercent");
+      var barEl = document.getElementById("loaderBarFill");
+      var preEl = document.getElementById("preloader");
+      window.__fandoBootTimer = setInterval(function () {
+        if (window.__fandoScriptReady) {
+          clearInterval(window.__fandoBootTimer);
+          return;
+        }
+        p = Math.min(95, p + (p < 70 ? 8 : 3));
+        if (pctEl) pctEl.textContent = String(p);
+        if (barEl) barEl.style.width = p + "%";
+      }, 65);
+      setTimeout(function () {
+        if (!window.__fandoScriptReady) {
+          clearInterval(window.__fandoBootTimer);
+          if (pctEl) pctEl.textContent = "100";
+          if (barEl) barEl.style.width = "100%";
+          if (preEl) preEl.classList.add("is-done");
+          document.body.classList.remove("is-loading");
+        }
+      }, 2400);
+    })();
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
